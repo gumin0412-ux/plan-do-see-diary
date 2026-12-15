@@ -3,7 +3,25 @@
 <title>하루결 · Plan Do See</title><link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/style.css">
 <header><div><strong><i>✓</i> 하루결</strong><small>PLAN &nbsp; DO &nbsp; SEE</small><span class="grow"></span><button id="export">↓ 전체 내보내기</button></div></header>
 <main>
-<aside>ⓘ　지금은 로그인이 없어 링크를 아는 사람은 누구나 볼 수 있습니다. 남이 봐도 괜찮은 내용만 넣으세요</aside>
+<section class="account">
+<div class="row"><b id="userLabel"></b><span class="grow"></span><button id="logout">로그아웃</button></div>
+<details open><summary>5일 관찰 · 집중 시간</summary>
+<div id="summary"></div>
+<p>서울 기준 실제로 집중한 구간을 겹치지 않게 합산해 분 단위로 입력하세요. 미기록일은 제외하고 같은 날은 한 번만 저장합니다. 0~1440분의 정수만 허용합니다. 평균은 소수 첫째 자리에서 반올림해 정수로 표시합니다. 월요일이 주 시작입니다.</p>
+<form id="observe" method="post"><label id="question">관찰 질문<input name="question" required maxlength="500" value="한 번의 집중 시간을 줄이면 하루 총 집중 시간이 늘어날까?"></label>
+<label id="rule">계획 규칙<input name="rule" required maxlength="500" value="한 번에 40분씩 집중한다."></label>
+<label id="reason">규칙 변경 이유<input name="reason" required maxlength="500"></label>
+<label id="minutes">오늘 실제 집중 시간(분)<input name="minutes" type="number" min="0" max="1440" required></label>
+<label id="note">오늘 한 일과 관찰 내용<input name="note" required maxlength="500"></label>
+<button id="saveObs" class="primary"></button></form></details>
+<details><summary>6단계 자료 가져오기 · 계정 관리</summary>
+<p>내 계획이 없는 새 계정에서 본인의 6단계 전체 내보내기 JSON만 한 번 가져올 수 있습니다.</p>
+<label>내 백업 선택<input id="backup" type="file" accept=".json"></label><button id="restore">자료 가져오기</button>
+<form id="manage" method="post"><label>현재 비밀번호<input type="password" name="password" autocomplete="current-password" required></label>
+<label>변경할 비밀번호 (삭제할 때는 비워 두세요)<input type="password" name="next" autocomplete="new-password" minlength="10" maxlength="128"></label>
+<button value="password">비밀번호 변경</button><p>계정을 삭제하면 모든 계획, 실행, 회고와 관찰 기록이 함께 삭제됩니다. 복구할 수 없습니다.</p><button value="erase">계정 삭제</button></form></details>
+<p id="message" role="status"></p></section>
+
 <div class="row"><select id="plans" aria-label="계획 선택"></select><button id="new" class="primary">＋ 새 계획</button><span class="grow"></span><small id="today"></small></div>
 <section class="hero">
 <svg viewBox="0 0 250 180" aria-hidden="true">
@@ -31,4 +49,5 @@
 <form id="reflection"><label>다음 계획에서 바꿀 점<input name="improvement" required maxlength="500" placeholder="개선점 한 줄"></label><div class="row"><button class="primary">개선점 저장</button><button id="next" type="button">다음 계획에 반영 →</button></div></form></section></div>
 </main>
 <dialog><div class="row"><h2 id="heading"></h2><span class="grow"></span><button id="close" aria-label="닫기">✕</button></div><div id="body"></div></dialog>
-<script src="/app.js"></script></html>
+<script src="/account.js"></script><script src="/app.js"></script></html>
+

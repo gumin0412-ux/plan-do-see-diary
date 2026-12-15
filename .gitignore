@@ -11,3 +11,9 @@ codex-execution.log
 *.log
 *.pem
 *.pfx
+
+REQUIREMENTS-7.local.txt
+stage7-private/
+*.bundle
+*.db-*
+*.key

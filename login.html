@@ -1,0 +1,7 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>로그인 · 하루결</title><link rel="stylesheet" href="/style.css">
+<main class="signin"><strong><i>✓</i> 하루결</strong><p>PLAN　 DO　 SEE</p><section><h1>로그인</h1>
+<form id="loginForm" method="post"><label>아이디<input name="login" autocomplete="username" required pattern="[a-zA-Z0-9_.\-]{3,40}" placeholder="영문, 숫자, 점, 밑줄, 하이픈 3~40자"></label>
+<label>비밀번호<input type="password" name="password" autocomplete="current-password" required minlength="10" maxlength="128" placeholder="10~128자"></label>
+<p class="row"><button class="primary" value="login">로그인</button><button value="signup">회원가입</button></p></form>
+<small>처음이라면 아이디와 비밀번호를 입력한 뒤 회원가입을 누르세요.</small><p role="status" id="message"></p></section></main>
+<script src="/account.js"></script></html>

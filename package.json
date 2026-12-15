@@ -1,8 +1,1 @@
-{
-  "name": "plan-do-see-diary",
-  "private": true,
-  "scripts": {
-    "start": "node server.cjs",
-    "test": "node test-stage6.cjs"
-  }
-}
+{"name":"plan-do-see-diary","private":true,"scripts":{"start":"node server.cjs","test":"node test7.cjs"},"engines":{"node":">=24"}}

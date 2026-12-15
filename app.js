@@ -25,8 +25,10 @@ async function sync(payload) {
   try {
     const res=await fetch('/api',payload?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}:{})
     const result=await res.json()
+    if(res.status===401)return location.replace('/')
     if(!res.ok) return alert(result.error)
     data=result.data
+    setupAccount(result)
     today=result.today
     selected=result.selected??selected??data.plans.at(-1)?.id
     if(result.selected) { showingReview=false; resetFilters() }
@@ -216,8 +218,9 @@ $('export').onclick=()=>{
   if(!data) return
   const link=el('a')
   link.download='plan-do-see-'+today+'.json'
-  link.href=URL.createObjectURL(new Blob([JSON.stringify({version:2,unit:'minutes',timezone:'Asia/Seoul',...data},null,2)],{type:'application/json'}))
+  link.href=URL.createObjectURL(new Blob([JSON.stringify({version:3,unit:'minutes',timezone:'Asia/Seoul',...data},null,2)],{type:'application/json'}))
   link.click()
   setTimeout(()=>URL.revokeObjectURL(link.href),1000)
 }
 sync()
+
