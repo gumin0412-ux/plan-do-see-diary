@@ -1,0 +1,13 @@
+﻿node_modules/
+.env
+.env.*
+.vercel/
+REQUIREMENTS.local.txt
+codex-execution.log
+*.sqlite*
+*.sqlite
+*.sqlite-*
+*.db
+*.log
+*.pem
+*.pfx
