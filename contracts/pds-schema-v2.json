@@ -1,0 +1,57 @@
+{
+  "version": 2,
+  "engine": "SQLite",
+  "tables": {
+    "plans": [
+      "id INTEGER PRIMARY KEY",
+      "title TEXT NOT NULL",
+      "start TEXT NOT NULL",
+      "end TEXT NOT NULL",
+      "priority TEXT NOT NULL",
+      "goal TEXT NOT NULL",
+      "minutes INTEGER NOT NULL",
+      "source INTEGER REFERENCES plans(id)",
+      "improvement TEXT NOT NULL"
+    ],
+    "history": [
+      "id INTEGER PRIMARY KEY",
+      "plan INTEGER NOT NULL REFERENCES plans(id)",
+      "snapshot TEXT NOT NULL",
+      "changed TEXT DEFAULT CURRENT_TIMESTAMP"
+    ],
+    "tasks": [
+      "id INTEGER PRIMARY KEY",
+      "plan INTEGER NOT NULL REFERENCES plans(id)",
+      "title TEXT NOT NULL",
+      "due TEXT NOT NULL",
+      "priority TEXT NOT NULL",
+      "tag TEXT NOT NULL",
+      "minutes INTEGER NOT NULL",
+      "deleted INTEGER DEFAULT 0"
+    ],
+    "runs": [
+      "id INTEGER PRIMARY KEY",
+      "task INTEGER NOT NULL REFERENCES tasks(id)",
+      "start TEXT NOT NULL",
+      "end TEXT NOT NULL",
+      "minutes INTEGER NOT NULL",
+      "reason TEXT NOT NULL"
+    ],
+    "completions": [
+      "task INTEGER PRIMARY KEY REFERENCES tasks(id)",
+      "finished TEXT DEFAULT CURRENT_TIMESTAMP"
+    ],
+    "reviews": [
+      "plan INTEGER PRIMARY KEY REFERENCES plans(id)",
+      "improvement TEXT NOT NULL"
+    ]
+  },
+  "dates": {
+    "calendar": "plans.start/end, tasks.due YYYY-MM-DD Asia/Seoul inclusive",
+    "runs": "YYYY-MM-DDTHH:mm Asia/Seoul",
+    "audit": "changed, finished UTC YYYY-MM-DD HH:mm:ss",
+    "late": "unfinished and due < today in Asia/Seoul"
+  },
+  "unit": "minutes",
+  "snapshot": "JSON of previous plans row"
+}
