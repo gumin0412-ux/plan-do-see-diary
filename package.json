@@ -3,6 +3,9 @@
   "private": true,
   "scripts": {
     "start": "node server.cjs",
-    "test": "node test-stage6.cjs"
+    "test": "node test7.cjs && node test-stage6.cjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.0"
   }
 }

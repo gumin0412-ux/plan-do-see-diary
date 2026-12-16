@@ -7,15 +7,23 @@ const today = () => new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul'}).for
 
 function createApp(file = process.env.DIARY_DB_PATH || path.join(__dirname,'diary.sqlite')) {
   const db = new DatabaseSync(file)
-  db.exec('PRAGMA foreign_keys=ON')
-  for (const [name,columns] of Object.entries(schema.tables))
-    db.exec('CREATE TABLE IF NOT EXISTS '+name+' ('+columns.join(',')+')')
+  const {initialize,accounts}=require('./accounts.cjs')
+  initialize(db,file,schema)
+  const {session,auth}=accounts(db)
   const run = (sql,...args) => db.prepare(sql).run(...args)
-  function state() {
-    return Object.fromEntries(Object.keys(schema.tables).map(name =>
-      [name, db.prepare('SELECT * FROM '+name+' ORDER BY 1').all()]))
+  const owned='SELECT plan FROM owners WHERE user_id=?'
+  const scope={
+    plans:'id',history:'plan',tasks:'plan',reviews:'plan',
+    runs:'task',completions:'task'
   }
-  function mutate(b) {
+  function state(uid) {
+    return Object.fromEntries(Object.keys(schema.tables).map(table=>{
+      const key=scope[table]
+      const ids=key==='task'?'SELECT id FROM tasks WHERE plan IN ('+owned+')':owned
+      return [table,db.prepare('SELECT * FROM '+table+' WHERE '+key+' IN ('+ids+') ORDER BY 1').all(uid)]
+    }))
+  }
+  function mutate(b,uid) {
     const check = ok => { if (!ok) throw Error('invalid') }
     const str = (v,optional=false) => {
       check(typeof v==='string' && v.length<=500 && (optional || v.trim()))
@@ -28,7 +36,7 @@ function createApp(file = process.env.DIARY_DB_PATH || path.join(__dirname,'diar
     }
     const row = (table,id) => {
       check(Number.isSafeInteger(id))
-      const r=db.prepare('SELECT * FROM '+table+' WHERE id=?').get(id)
+      const r=db.prepare('SELECT * FROM '+table+' WHERE id=? AND '+scope[table]+' IN ('+owned+')').get(id,uid)
       check(r && !r.deleted)
       return r
     }
@@ -50,7 +58,9 @@ function createApp(file = process.env.DIARY_DB_PATH || path.join(__dirname,'diar
           improvement=db.prepare('SELECT improvement FROM reviews WHERE plan=?').get(b.source)?.improvement
           check(improvement)
         }
-        return run('INSERT INTO plans(title,priority,minutes,start,end,goal,source,improvement) VALUES(?,?,?,?,?,?,?,?)',...values,b.source??null,improvement).lastInsertRowid
+        const id=run('INSERT INTO plans(title,priority,minutes,start,end,goal,source,improvement) VALUES(?,?,?,?,?,?,?,?)',...values,b.source??null,improvement).lastInsertRowid
+        run('INSERT INTO owners(plan,user_id) VALUES(?,?)',id,uid)
+        return id
       }
       const values=[...common,date(b.due),str(b.tag,true)]
       if (b.id!=null) {
@@ -79,34 +89,54 @@ function createApp(file = process.env.DIARY_DB_PATH || path.join(__dirname,'diar
   }
   const files=new Map([['/',['index.html','text/html']],['/style.css',['style.css','text/css']],['/app.js',['app.js','text/javascript']]])
   files.set('/icon.svg',['icon.svg','image/svg+xml'])
+  files.set('/login',['login.html','text/html'])
+  files.set('/login.js',['login.js','text/javascript'])
   const server=http.createServer(async(req,res)=>{
     res.setHeader('Cache-Control','no-store')
     res.setHeader('Content-Security-Policy',"default-src 'self'; frame-ancestors 'none'; base-uri 'none'")
     try {
+      const send=(code,value)=>{
+        res.statusCode=code
+        res.end(JSON.stringify(value))
+      }
+      if(req.method==='GET' && (req.url==='/'||req.url==='/login')) {
+        const user=session(req)
+        if(Boolean(user)!==(req.url==='/')) {
+          res.writeHead(302,{Location:user?'/':'/login'})
+          return res.end()
+        }
+      }
       if (files.has(req.url) && req.method==='GET') {
         const [file,type]=files.get(req.url)
         res.setHeader('Content-Type',type+'; charset=utf-8')
         return res.end(fs.readFileSync(path.join(__dirname,file)))
       }
       res.setHeader('Content-Type','application/json')
-      if (req.url!=='/api' || !['POST','GET'].includes(req.method)) {
-        res.statusCode=404
-        return res.end('{}')
-      }
-      let selected
+      const isAuth=['/signup','/login','/logout','/check'].includes(req.url)
+      if(req.url!=='/api'&&!isAuth) return send(404,{})
+      if(req.method!=='POST'&&(req.method!=='GET'||isAuth)) return send(405,{})
+      let body,selected
       if(req.method==='POST') {
-        if(req.headers['content-type']!=='application/json') throw Error()
+        if(req.headers['content-type']!=='application/json'||req.headers['sec-fetch-site']==='cross-site')
+          return send(403,{error:'잘못된 요청입니다.'})
         let raw=''
         req.setEncoding('utf8')
         for await (const chunk of req) {
           raw+=chunk
           if(raw.length>30000) throw Error()
         }
+        body=JSON.parse(raw)
+        if(isAuth) return await auth(req,res,body,send)
+      }
+      const user=session(req)
+      if(!user) return send(401,{error:'로그인이 필요합니다.'})
+      if(req.method==='POST') {
+        if(req.headers['x-diary-user']!==encodeURIComponent(user.username)) return send(403,{error:'계정이 변경되었습니다.'})
         db.exec('BEGIN IMMEDIATE')
-        try { selected=mutate(JSON.parse(raw)); db.exec('COMMIT') }
+        try { selected=mutate(body,user.id); db.exec('COMMIT') }
         catch(e) { db.exec('ROLLBACK'); throw e }
       }
-      res.end(JSON.stringify({data:state(),today:today(),selected}))
+      send(200,{username:user.username,data:state(user.id),today:today(),selected})
     } catch {
       res.statusCode=400
       res.end(JSON.stringify({error:'저장 실패. 날짜 순서와 입력값을 확인하세요.'}))

@@ -1,7 +1,7 @@
 const $ = id => document.getElementById(id)
 const dialog = document.querySelector('dialog')
 const priorities = ['높음','보통','낮음']
-let data, today, plan, tasks, selected, showingReview=false
+let username, data, today, plan, tasks, selected, showingReview=false
 function el(tag,text,cls) {
   const node=document.createElement(tag)
   if(text!=null) node.textContent=text
@@ -23,9 +23,12 @@ function modal(title) {
 $('close').onclick=()=>dialog.close()
 async function sync(payload) {
   try {
-    const res=await fetch('/api',payload?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}:{})
+    const res=await fetch('/api',payload?{method:'POST',headers:{'Content-Type':'application/json','X-Diary-User':encodeURIComponent(username)},body:JSON.stringify(payload)}:{})
     const result=await res.json()
+    if(res.status===401||res.status===403||(username&&username!==result.username)) return location.replace('/')
     if(!res.ok) return alert(result.error)
+    username=result.username
+    $('account').textContent=username+' 님'
     data=result.data
     today=result.today
     selected=result.selected??selected??data.plans.at(-1)?.id
@@ -220,4 +223,15 @@ $('export').onclick=()=>{
   link.click()
   setTimeout(()=>URL.revokeObjectURL(link.href),1000)
 }
+$('logout').onclick=async()=>{
+  try {
+    const res=await fetch('/logout',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'})
+    if(!res.ok) throw Error()
+    try { localStorage.setItem('pds-signout',String(Date.now())) } catch { // Storage may be disabled.
+    }
+    location.replace('/login')
+  } catch { alert('로그아웃하지 못했습니다. 연결을 확인하세요.') }
+}
+window.addEventListener('storage',e=>{if(e.key==='pds-signout') location.replace('/')})
+window.addEventListener('pageshow',e=>{if(e.persisted) location.reload()})
 sync()

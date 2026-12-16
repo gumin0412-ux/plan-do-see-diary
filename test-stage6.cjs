@@ -6,7 +6,7 @@ const {isDeepStrictEqual:eq}=require('node:util')
 const {DatabaseSync}=require('node:sqlite')
 const createApp=require('./server.cjs')
 const ids=["T06-C04","T06-C05","T06-C06","T06-C07","T06-C08","T06-C09","T06-C10","T06-C11","T06-C12","T06-C13","T06-C14","T06-C15","T06-C16","T06-C17","T06-C18","T06-C19","T06-C20","T06-C23","T06-C24","T06-C25","T06-C26","T06-C27","T06-C21","T06-C22","T06-C28","T06-C29","T06-C30","T06-C31","T06-C32","T06-C83","T06-C33","T06-C34","T06-C35","T06-C78","T06-C79","T06-C80","T06-C81","T06-C36","T06-C82","T06-C58","T06-C57","T06-C59","T06-C60","T06-C01"]
-const labels=["계획 기간","계획 우선순위","성공 기준","계획 예상 분","수정 전 버전","할 일 추가","내용 변경","완료","완료 취소","삭제","마감일","할 일 우선순위","태그","예상 분","검색","조건 조합","정렬과 동점","시작 시각","종료 시각","실제 분","막힘 사유","계획 불변","완료 중복","완료 증가량","유효 할 일","현재 완료","서울 기준 지연","막힌 할 일","시간 합계와 차이","근거 이동","개선점 이전","서버 DB","새로고침","본인 계획","본인 할 일 5개","본인 실행 3건","본인 회고","전체 JSON","공개 안내","비밀값","문자열 안전 표시","확인 안내","AI 사용 설명","공개 URL"]
+const labels=["계획 기간","계획 우선순위","성공 기준","계획 예상 분","수정 전 버전","할 일 추가","내용 변경","완료","완료 취소","삭제","마감일","할 일 우선순위","태그","예상 분","검색","조건 조합","정렬과 동점","시작 시각","종료 시각","실제 분","막힘 사유","계획 불변","완료 중복","완료 증가량","유효 할 일","현재 완료","서울 기준 지연","막힌 할 일","시간 합계와 차이","근거 이동","개선점 이전","서버 DB","새로고침","본인 계획","본인 할 일 5개","본인 실행 3건","본인 회고","전체 JSON","계정 안내","비밀값","문자열 안전 표시","확인 안내","AI 사용 설명","공개 URL"]
 const manual={
   78:'본인 계획인지 작성자가 확인',79:'본인 계획의 실제 할 일 5개 확인',80:'본인 실행 3건 확인',81:'본인 기록의 회고 수치 대조',
   58:'전체 이력과 배포 환경은 별도 점검 필요',60:'제출자의 직접 판단과 거절 사유 작성 필요',1:'공개 주소가 없어 시크릿 창 검증 보류'
@@ -30,7 +30,7 @@ function report() {
   const summary=Object.fromEntries(['PASS','FAIL','MANUAL'].map(s=>[s,results.filter(r=>r.status===s).length]))
   fs.writeFileSync('test-results.json',JSON.stringify({summary,errors,results},null,2))
   const rows=results.map(r=>[r.id,r.requirement,r.status,r.method,r.actual,r.evidence.map(f=>'[보기]('+f+')').join(' ')].map(x=>x.replaceAll('<','&lt;').replaceAll('|','&#124;').replaceAll('\n',' ')).join('|'))
-  fs.writeFileSync('TEST-REPORT.md',['# 6단계 브라우저 검증','',
+  fs.writeFileSync('STAGE6-REPORT.md',['# 6단계 브라우저 검증','',
     'node test-stage6.cjs · 독립 임시 SQLite · Chromium · 검증 전용 가상 기록',
     '',Object.entries(summary).map(([key,value])=>key+' '+value).join(' / '),
     '', '브라우저 오류 및 실행 예외 '+errors.length+'건. 상세는 test-results.json 참조. MANUAL은 제출 전 별도 확인이 필요하다.',
@@ -47,7 +47,7 @@ async function test() {
     server.listen(0,'127.0.0.1')
     await once(server,'listening')
     const url='http://127.0.0.1:'+server.address().port
-    browser=await require(process.env.STAGE6_PLAYWRIGHT).chromium.launch({channel:'chromium',headless:true})
+    browser=await require(process.env.STAGE6_PLAYWRIGHT||'playwright').chromium.launch({executablePath:process.env.CHROMIUM_PATH,headless:true})
     const page=await browser.newPage({viewport:{width:1360,height:930},timezoneId:'America/Los_Angeles'})
     const responses=[],logs=[]
     page.on('response',r=>responses.push(r.text().catch(()=>'')))
@@ -83,11 +83,14 @@ async function test() {
     const titles=()=>loc('.item b').allTextContents()
     const row='.item:first-child '
     const act=name=>post(()=>click(row+'button:text-is("'+name+'")'))
+    const credentials={data:{username:'test_a',password:require('node:crypto').randomUUID()}}
+    await page.request.post(url+'/signup',credentials)
+    await page.request.post(url+'/login',credentials)
     await page.goto(url)
     await loc('#today').getByText(/서울/).waitFor()
     const warning=await txt('aside')
     await shot('welcome.png')
-    check(82,'첫 화면 문구 대조',warning,await loc('aside').isVisible()&&warning.includes('지금은 로그인이 없어 링크를 아는 사람은 누구나 볼 수 있습니다. 남이 봐도 괜찮은 내용만 넣으세요'),'welcome.png')
+    check(82,'첫 화면 문구 대조',warning,await loc('aside').isVisible()&&warning.includes('내 계정의 기록만 표시됩니다.'),'welcome.png')
     const day=offset=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul'}).format(Date.now()+offset*86400000)
     const original={title:'[검증용] 독서 주간',start:day(-3),end:day(3),priority:'높음',minutes:180,goal:'다섯 장 읽기'}
     const p=(await edit('#new',original)).plans[0]
@@ -123,7 +126,7 @@ async function test() {
     await post(()=>loc(row+'button:first-of-type').dblclick())
     await page.waitForTimeout(350)
     const clicks=await count(), after=(await metrics())[1]
-    const requests=await Promise.all([1,2].map(()=>page.request.post(url+'/api',{data:{action:'done',task:t.id}})))
+    const requests=await Promise.all([1,2].map(()=>page.request.post(url+'/api',{headers:{'X-Diary-User':'test_a'},data:{action:'done',task:t.id}})))
     const completed=(await state()).completions
     await click('#see')
     await shot('double.png')
@@ -213,7 +216,7 @@ async function test() {
     const headings=['어디로 가나요','무엇을 하나요','무엇이 보이면 통과인가요','안 될 때는 무엇이 보이나요']
     check(59,'README 네 항목 및 3단계 확인',headings.filter(x=>readme.includes(x)),headings.every(x=>readme.includes(x))&&readme.match(/^\d\. /gm)?.length===3)
     const pattern=/-----BEGIN (?:RSA |EC )?PRIVATE KEY-----|AKIA[A-Z0-9]{16}|ghp_[A-Za-z0-9]{36}|sk-[A-Za-z0-9_-]{32,}/
-    const files=['index.html','style.css','app.js','server.cjs','icon.svg','contracts/pds-schema-v2.json','evidence/export.json']
+    const files=['accounts.cjs','login.js','login.html','index.html','style.css','app.js','server.cjs','icon.svg','contracts/pds-schema-v2.json','evidence/export.json']
     const scan={files:files.length,responses:responses.length,console:logs.length,
       matches:[...files.map(f=>fs.readFileSync(f,'utf8')),...await Promise.all(responses),...logs].filter(s=>pattern.test(s)).length}
     const secret=results.find(r=>r.id==='T06-C58')

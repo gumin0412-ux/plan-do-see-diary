@@ -1,0 +1,143 @@
+{
+  "version": 2,
+  "unit": "minutes",
+  "timezone": "Asia/Seoul",
+  "plans": [
+    {
+      "id": 1,
+      "title": "[검증용] 독서 주간",
+      "start": "2026-12-13",
+      "end": "2026-12-19",
+      "priority": "높음",
+      "goal": "읽고 요약하기",
+      "minutes": 210,
+      "source": null,
+      "improvement": ""
+    },
+    {
+      "id": 2,
+      "title": "[검증용] 다음 계획",
+      "start": "2026-12-13",
+      "end": "2026-12-19",
+      "priority": "높음",
+      "goal": "다섯 장 읽기",
+      "minutes": 180,
+      "source": 1,
+      "improvement": "시작 전에 자료 준비하기"
+    }
+  ],
+  "history": [
+    {
+      "id": 1,
+      "plan": 1,
+      "snapshot": "{\"id\":1,\"title\":\"[검증용] 독서 주간\",\"start\":\"2026-12-13\",\"end\":\"2026-12-19\",\"priority\":\"높음\",\"goal\":\"다섯 장 읽기\",\"minutes\":180,\"source\":null,\"improvement\":\"\"}",
+      "changed": "2026-12-16 02:18:38"
+    },
+    {
+      "id": 2,
+      "plan": 1,
+      "snapshot": "{\"id\":1,\"title\":\"[검증용] 독서 주간\",\"start\":\"2026-12-13\",\"end\":\"2026-12-19\",\"priority\":\"높음\",\"goal\":\"읽고 요약하기\",\"minutes\":200,\"source\":null,\"improvement\":\"\"}",
+      "changed": "2026-12-16 02:18:38"
+    }
+  ],
+  "tasks": [
+    {
+      "id": 1,
+      "plan": 1,
+      "title": "첫 장 요약",
+      "due": "2026-12-14",
+      "priority": "보통",
+      "tag": "정리",
+      "minutes": 10,
+      "deleted": 0
+    },
+    {
+      "id": 2,
+      "plan": 1,
+      "title": "둘째 장",
+      "due": "2026-12-15",
+      "priority": "높음",
+      "tag": "읽기",
+      "minutes": 40,
+      "deleted": 0
+    },
+    {
+      "id": 3,
+      "plan": 1,
+      "title": "셋째 장",
+      "due": "2026-12-16",
+      "priority": "낮음",
+      "tag": "읽기",
+      "minutes": 30,
+      "deleted": 0
+    },
+    {
+      "id": 4,
+      "plan": 1,
+      "title": "넷째 장",
+      "due": "2026-12-16",
+      "priority": "높음",
+      "tag": "메모",
+      "minutes": 20,
+      "deleted": 0
+    },
+    {
+      "id": 5,
+      "plan": 1,
+      "title": "<img src=x onerror=\"window.injected=1\"><script>window.injected=1</script>",
+      "due": "2026-12-18",
+      "priority": "보통",
+      "tag": "메모",
+      "minutes": 10,
+      "deleted": 0
+    },
+    {
+      "id": 6,
+      "plan": 1,
+      "title": "삭제 대상",
+      "due": "2026-12-19",
+      "priority": "높음",
+      "tag": "메모",
+      "minutes": 99,
+      "deleted": 1
+    }
+  ],
+  "runs": [
+    {
+      "id": 1,
+      "task": 1,
+      "start": "2026-12-14T09:00",
+      "end": "2026-12-14T09:35",
+      "minutes": 35,
+      "reason": "자료 부족"
+    },
+    {
+      "id": 2,
+      "task": 1,
+      "start": "2026-12-14T10:00",
+      "end": "2026-12-14T10:15",
+      "minutes": 15,
+      "reason": "자료 부족"
+    },
+    {
+      "id": 3,
+      "task": 2,
+      "start": "2026-12-15T12:00",
+      "end": "2026-12-15T12:10",
+      "minutes": 10,
+      "reason": ""
+    }
+  ],
+  "completions": [
+    {
+      "task": 1,
+      "finished": "2026-12-16 02:18:39"
+    }
+  ],
+  "reviews": [
+    {
+      "plan": 1,
+      "improvement": "시작 전에 자료 준비하기"
+    }
+  ]
+}

@@ -1,0 +1,302 @@
+{
+  "errors": [],
+  "items": [
+    {
+      "id": "T06-C04",
+      "status": "PASS",
+      "evidence": [
+        "evidence/plan.png"
+      ]
+    },
+    {
+      "id": "T06-C05",
+      "status": "PASS",
+      "evidence": [
+        "evidence/plan.png"
+      ]
+    },
+    {
+      "id": "T06-C06",
+      "status": "PASS",
+      "evidence": [
+        "evidence/plan.png"
+      ]
+    },
+    {
+      "id": "T06-C07",
+      "status": "PASS",
+      "evidence": [
+        "evidence/plan.png"
+      ]
+    },
+    {
+      "id": "T06-C08",
+      "status": "PASS",
+      "evidence": [
+        "evidence/history.png"
+      ]
+    },
+    {
+      "id": "T06-C09",
+      "status": "PASS",
+      "evidence": [
+        "evidence/create.png"
+      ]
+    },
+    {
+      "id": "T06-C10",
+      "status": "PASS",
+      "evidence": [
+        "evidence/edit.png"
+      ]
+    },
+    {
+      "id": "T06-C11",
+      "status": "PASS",
+      "evidence": [
+        "evidence/done.png"
+      ]
+    },
+    {
+      "id": "T06-C12",
+      "status": "PASS",
+      "evidence": [
+        "evidence/undo.png"
+      ]
+    },
+    {
+      "id": "T06-C13",
+      "status": "PASS",
+      "evidence": [
+        "evidence/before-delete.png",
+        "evidence/tasks.png"
+      ]
+    },
+    {
+      "id": "T06-C14",
+      "status": "PASS",
+      "evidence": [
+        "evidence/create.png"
+      ]
+    },
+    {
+      "id": "T06-C15",
+      "status": "PASS",
+      "evidence": [
+        "evidence/create.png"
+      ]
+    },
+    {
+      "id": "T06-C16",
+      "status": "PASS",
+      "evidence": [
+        "evidence/create.png"
+      ]
+    },
+    {
+      "id": "T06-C17",
+      "status": "PASS",
+      "evidence": [
+        "evidence/create.png"
+      ]
+    },
+    {
+      "id": "T06-C18",
+      "status": "PASS",
+      "evidence": [
+        "evidence/search.png"
+      ]
+    },
+    {
+      "id": "T06-C19",
+      "status": "PASS",
+      "evidence": [
+        "evidence/filter.png"
+      ]
+    },
+    {
+      "id": "T06-C20",
+      "status": "PASS",
+      "evidence": [
+        "evidence/sort0.png",
+        "evidence/sort1.png",
+        "evidence/sort2.png"
+      ]
+    },
+    {
+      "id": "T06-C23",
+      "status": "PASS",
+      "evidence": [
+        "evidence/runs.png"
+      ]
+    },
+    {
+      "id": "T06-C24",
+      "status": "PASS",
+      "evidence": [
+        "evidence/runs.png"
+      ]
+    },
+    {
+      "id": "T06-C25",
+      "status": "PASS",
+      "evidence": [
+        "evidence/runs.png"
+      ]
+    },
+    {
+      "id": "T06-C26",
+      "status": "PASS",
+      "evidence": [
+        "evidence/runs.png"
+      ]
+    },
+    {
+      "id": "T06-C27",
+      "status": "PASS",
+      "evidence": [
+        "evidence/runs.png",
+        "evidence/export.json"
+      ]
+    },
+    {
+      "id": "T06-C21",
+      "status": "PASS",
+      "evidence": [
+        "evidence/double.png",
+        "evidence/export.json"
+      ]
+    },
+    {
+      "id": "T06-C22",
+      "status": "PASS",
+      "evidence": [
+        "evidence/double.png"
+      ]
+    },
+    {
+      "id": "T06-C28",
+      "status": "PASS",
+      "evidence": [
+        "evidence/review.png"
+      ]
+    },
+    {
+      "id": "T06-C29",
+      "status": "PASS",
+      "evidence": [
+        "evidence/review.png"
+      ]
+    },
+    {
+      "id": "T06-C30",
+      "status": "PASS",
+      "evidence": [
+        "evidence/review.png"
+      ]
+    },
+    {
+      "id": "T06-C31",
+      "status": "PASS",
+      "evidence": [
+        "evidence/review.png"
+      ]
+    },
+    {
+      "id": "T06-C32",
+      "status": "PASS",
+      "evidence": [
+        "evidence/review.png"
+      ]
+    },
+    {
+      "id": "T06-C83",
+      "status": "PASS",
+      "evidence": [
+        "evidence/sources.png"
+      ]
+    },
+    {
+      "id": "T06-C33",
+      "status": "PASS",
+      "evidence": [
+        "evidence/next.png"
+      ]
+    },
+    {
+      "id": "T06-C34",
+      "status": "PASS",
+      "evidence": [
+        "evidence/export.json"
+      ]
+    },
+    {
+      "id": "T06-C35",
+      "status": "PASS",
+      "evidence": [
+        "evidence/reload.png"
+      ]
+    },
+    {
+      "id": "T06-C78",
+      "status": "MANUAL",
+      "evidence": []
+    },
+    {
+      "id": "T06-C79",
+      "status": "MANUAL",
+      "evidence": []
+    },
+    {
+      "id": "T06-C80",
+      "status": "MANUAL",
+      "evidence": []
+    },
+    {
+      "id": "T06-C81",
+      "status": "MANUAL",
+      "evidence": []
+    },
+    {
+      "id": "T06-C36",
+      "status": "PASS",
+      "evidence": [
+        "evidence/export.json"
+      ]
+    },
+    {
+      "id": "T06-C82",
+      "status": "PASS",
+      "evidence": [
+        "evidence/welcome.png"
+      ]
+    },
+    {
+      "id": "T06-C58",
+      "status": "MANUAL",
+      "evidence": []
+    },
+    {
+      "id": "T06-C57",
+      "status": "PASS",
+      "evidence": [
+        "evidence/reload.png"
+      ]
+    },
+    {
+      "id": "T06-C59",
+      "status": "PASS",
+      "evidence": []
+    },
+    {
+      "id": "T06-C60",
+      "status": "MANUAL",
+      "evidence": []
+    },
+    {
+      "id": "T06-C01",
+      "status": "MANUAL",
+      "evidence": []
+    }
+  ]
+}

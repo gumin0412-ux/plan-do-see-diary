@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>하루결 · Plan Do See</title><link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/style.css">
+<header><div><strong><i>✓</i> 하루결</strong><small>PLAN &nbsp; DO &nbsp; SEE</small></div></header>
+<main class="access">
+<section class="hero">
+<svg viewBox="0 0 250 180" aria-hidden="true">
+<circle cx="172" cy="72" r="53" fill="#ffcd68"/>
+<path d="M0 180Q64 60 153 119T270 87V180" fill="#82cbbb"/>
+<path d="M74 180Q172 73 260 105V180" fill="#398e85"/>
+<g transform="rotate(-12 111 88)" stroke="#193858" stroke-width="3.5" stroke-linecap="round">
+<rect x="48" y="30" width="106" height="124" rx="11" fill="#5674ef"/>
+<rect x="57" y="25" width="106" height="123" rx="10" fill="#fffdf3"/>
+<path d="M78 18v16m21-16v16m21-16v16m21-16v16M103 66h39m-39 24h39m-39 24h25"/>
+<path d="M74 62l6 7 12-13m-18 30 6 7 12-13m-18 30 6 7 12-13" stroke="#19867a" fill="none"/></g>
+<path d="M198 12l4 12 12 4-12 4-4 12-4-12-12-4 12-4Z" fill="#fff"/>
+</svg>
+<b>PLAN　·　DO　·　SEE</b>
+<h1>하루를 계획하고,<br>나만의 기록을 남겨요.</h1>
+<p>오늘의 실행을 돌아보고 내일의 계획으로 이어 보세요.</p>
+</section>
+<section class="card">
+<nav><button id="login" aria-selected="true">로그인</button><button id="signup" aria-selected="false">회원가입</button></nav>
+<form id="access">
+<label for="username">아이디</label>
+<div class="row"><input id="username" class="grow" autocomplete="username" required maxlength="24" placeholder="아이디 입력"><button id="check" type="button" hidden>중복 확인</button></div>
+<small id="hint" hidden>한글, 영문, 숫자, 밑줄 3~24자 · 영문 대소문자 구분 없음</small>
+<label>비밀번호<input id="password" type="password" autocomplete="current-password" required minlength="8" maxlength="128" placeholder="비밀번호 8~128자"></label>
+<label id="repeat" hidden>비밀번호 확인<input id="confirm" type="password" autocomplete="new-password" placeholder="한 번 더 입력하세요"></label>
+<p id="message" role="status"></p>
+<button class="primary" id="submit">로그인</button>
+</form></section></main>
+<script src="/login.js"></script></html>

@@ -1,0 +1,439 @@
+{
+  "summary": {
+    "PASS": 37,
+    "FAIL": 0,
+    "MANUAL": 7
+  },
+  "errors": [],
+  "results": [
+    {
+      "id": "T06-C04",
+      "requirement": "계획 기간",
+      "method": "등록 후 응답과 화면 대조",
+      "actual": "[\"2026-12-13\",\"2026-12-19\"]",
+      "status": "PASS",
+      "evidence": [
+        "evidence/plan.png"
+      ]
+    },
+    {
+      "id": "T06-C05",
+      "requirement": "계획 우선순위",
+      "method": "등록 후 응답과 화면 대조",
+      "actual": "[\"높음\"]",
+      "status": "PASS",
+      "evidence": [
+        "evidence/plan.png"
+      ]
+    },
+    {
+      "id": "T06-C06",
+      "requirement": "성공 기준",
+      "method": "등록 후 응답과 화면 대조",
+      "actual": "[\"다섯 장 읽기\"]",
+      "status": "PASS",
+      "evidence": [
+        "evidence/plan.png"
+      ]
+    },
+    {
+      "id": "T06-C07",
+      "requirement": "계획 예상 분",
+      "method": "등록 후 응답과 화면 대조",
+      "actual": "[180]",
+      "status": "PASS",
+      "evidence": [
+        "evidence/plan.png"
+      ]
+    },
+    {
+      "id": "T06-C08",
+      "requirement": "수정 전 버전",
+      "method": "두 번 수정 후 최초 값과 직전 값 대조",
+      "actual": "[[1,\"다섯 장 읽기\",180],[1,\"읽고 요약하기\",200]]",
+      "status": "PASS",
+      "evidence": [
+        "evidence/history.png"
+      ]
+    },
+    {
+      "id": "T06-C09",
+      "requirement": "할 일 추가",
+      "method": "추가 후 연결 ID, 응답, 목록 확인",
+      "actual": "\"초안\"",
+      "status": "PASS",
+      "evidence": [
+        "evidence/create.png"
+      ]
+    },
+    {
+      "id": "T06-C10",
+      "requirement": "내용 변경",
+      "method": "수정 후 같은 ID의 제목 확인",
+      "actual": "\"첫 장 요약\"",
+      "status": "PASS",
+      "evidence": [
+        "evidence/edit.png"
+      ]
+    },
+    {
+      "id": "T06-C11",
+      "requirement": "완료",
+      "method": "완료 클릭 후 완료 행과 버튼 확인",
+      "actual": "1",
+      "status": "PASS",
+      "evidence": [
+        "evidence/done.png"
+      ]
+    },
+    {
+      "id": "T06-C12",
+      "requirement": "완료 취소",
+      "method": "취소 후 완료 행과 버튼 확인",
+      "actual": "0",
+      "status": "PASS",
+      "evidence": [
+        "evidence/undo.png"
+      ]
+    },
+    {
+      "id": "T06-C13",
+      "requirement": "삭제",
+      "method": "삭제 후 목록과 삭제 표시 확인",
+      "actual": "5",
+      "status": "PASS",
+      "evidence": [
+        "evidence/before-delete.png",
+        "evidence/tasks.png"
+      ]
+    },
+    {
+      "id": "T06-C14",
+      "requirement": "마감일",
+      "method": "추가 후 연결 ID, 응답, 목록 확인",
+      "actual": "\"2026-12-14\"",
+      "status": "PASS",
+      "evidence": [
+        "evidence/create.png"
+      ]
+    },
+    {
+      "id": "T06-C15",
+      "requirement": "할 일 우선순위",
+      "method": "추가 후 연결 ID, 응답, 목록 확인",
+      "actual": "\"보통\"",
+      "status": "PASS",
+      "evidence": [
+        "evidence/create.png"
+      ]
+    },
+    {
+      "id": "T06-C16",
+      "requirement": "태그",
+      "method": "추가 후 연결 ID, 응답, 목록 확인",
+      "actual": "\"정리\"",
+      "status": "PASS",
+      "evidence": [
+        "evidence/create.png"
+      ]
+    },
+    {
+      "id": "T06-C17",
+      "requirement": "예상 분",
+      "method": "추가 후 연결 ID, 응답, 목록 확인",
+      "actual": "10",
+      "status": "PASS",
+      "evidence": [
+        "evidence/create.png"
+      ]
+    },
+    {
+      "id": "T06-C18",
+      "requirement": "검색",
+      "method": "태그 및 제목 검색",
+      "actual": "[\"둘째 장\",\"셋째 장\"]",
+      "status": "PASS",
+      "evidence": [
+        "evidence/search.png"
+      ]
+    },
+    {
+      "id": "T06-C19",
+      "requirement": "조건 조합",
+      "method": "진행 중과 높음 조합 및 지연 필터",
+      "actual": "[\"둘째 장\",\"넷째 장\"]",
+      "status": "PASS",
+      "evidence": [
+        "evidence/filter.png"
+      ]
+    },
+    {
+      "id": "T06-C20",
+      "requirement": "정렬과 동점",
+      "method": "마감·우선순위·분 정렬과 동점 등록 순서 (0부터)",
+      "actual": "[[0,1,2,3,4],[1,3,0,4,2],[0,4,3,2,1]]",
+      "status": "PASS",
+      "evidence": [
+        "evidence/sort0.png",
+        "evidence/sort1.png",
+        "evidence/sort2.png"
+      ]
+    },
+    {
+      "id": "T06-C23",
+      "requirement": "시작 시각",
+      "method": "실행 행과 할 일 연결 및 펼친 내용 확인",
+      "actual": "\"2026-12-14T09:00\"",
+      "status": "PASS",
+      "evidence": [
+        "evidence/runs.png"
+      ]
+    },
+    {
+      "id": "T06-C24",
+      "requirement": "종료 시각",
+      "method": "실행 행과 할 일 연결 및 펼친 내용 확인",
+      "actual": "\"2026-12-14T09:35\"",
+      "status": "PASS",
+      "evidence": [
+        "evidence/runs.png"
+      ]
+    },
+    {
+      "id": "T06-C25",
+      "requirement": "실제 분",
+      "method": "실행 행과 할 일 연결 및 펼친 내용 확인",
+      "actual": "35",
+      "status": "PASS",
+      "evidence": [
+        "evidence/runs.png"
+      ]
+    },
+    {
+      "id": "T06-C26",
+      "requirement": "막힘 사유",
+      "method": "실행 행과 할 일 연결 및 펼친 내용 확인",
+      "actual": "\"자료 부족\"",
+      "status": "PASS",
+      "evidence": [
+        "evidence/runs.png"
+      ]
+    },
+    {
+      "id": "T06-C27",
+      "requirement": "계획 불변",
+      "method": "실행 전후 계획과 할 일 전체 열 비교",
+      "actual": "3",
+      "status": "PASS",
+      "evidence": [
+        "evidence/runs.png",
+        "evidence/export.json"
+      ]
+    },
+    {
+      "id": "T06-C21",
+      "requirement": "완료 중복",
+      "method": "더블클릭 후 동일 요청 2개 병렬 재전송",
+      "actual": "[1,[{\"task\":1,\"finished\":\"2026-12-16 02:18:39\"}]]",
+      "status": "PASS",
+      "evidence": [
+        "evidence/double.png",
+        "evidence/export.json"
+      ]
+    },
+    {
+      "id": "T06-C22",
+      "requirement": "완료 증가량",
+      "method": "더블클릭 전후 완료 수 비교",
+      "actual": "[0,1]",
+      "status": "PASS",
+      "evidence": [
+        "evidence/double.png"
+      ]
+    },
+    {
+      "id": "T06-C28",
+      "requirement": "유효 할 일",
+      "method": "삭제 1건 제외",
+      "actual": "5",
+      "status": "PASS",
+      "evidence": [
+        "evidence/review.png"
+      ]
+    },
+    {
+      "id": "T06-C29",
+      "requirement": "현재 완료",
+      "method": "완료 상태 1건",
+      "actual": "1",
+      "status": "PASS",
+      "evidence": [
+        "evidence/review.png"
+      ]
+    },
+    {
+      "id": "T06-C30",
+      "requirement": "서울 기준 지연",
+      "method": "서울 어제 미완료만 포함, 오늘 및 과거 완료 제외",
+      "actual": "1",
+      "status": "PASS",
+      "evidence": [
+        "evidence/review.png"
+      ]
+    },
+    {
+      "id": "T06-C31",
+      "requirement": "막힌 할 일",
+      "method": "같은 할 일의 막힘 두 번을 한 번으로 계산",
+      "actual": "1",
+      "status": "PASS",
+      "evidence": [
+        "evidence/review.png"
+      ]
+    },
+    {
+      "id": "T06-C32",
+      "requirement": "시간 합계와 차이",
+      "method": "빈 계획과 예상 110, 실제 60, 차이 -50 비교",
+      "actual": "[[0,0,0,0,0,0,0],[110,60,-50]]",
+      "status": "PASS",
+      "evidence": [
+        "evidence/review.png"
+      ]
+    },
+    {
+      "id": "T06-C83",
+      "requirement": "근거 이동",
+      "method": "7개 수치 각각 선택 후 근거 제목 대조",
+      "actual": "[[0,1,2,3,4],[0],[1],[0],[0,1,2,3,4],[0,1],[0,1,2,3,4]]",
+      "status": "PASS",
+      "evidence": [
+        "evidence/sources.png"
+      ]
+    },
+    {
+      "id": "T06-C33",
+      "requirement": "개선점 이전",
+      "method": "저장한 개선점과 새 계획 출처 비교",
+      "actual": "\"계획 #1에서 반영 · 시작 전에 자료 준비하기\"",
+      "status": "PASS",
+      "evidence": [
+        "evidence/next.png"
+      ]
+    },
+    {
+      "id": "T06-C34",
+      "requirement": "서버 DB",
+      "method": "별도 SQLite 연결에서 6개 테이블 전체 대조",
+      "actual": "[2,2,6,3,1,1]",
+      "status": "PASS",
+      "evidence": [
+        "evidence/export.json"
+      ]
+    },
+    {
+      "id": "T06-C35",
+      "requirement": "새로고침",
+      "method": "새로고침 뒤 전체 행과 계획 화면, 실행 단위 비교",
+      "actual": "\"2026-12-13 ~ 2026-12-19　·　우선순위 높음　·　예상 210분\"",
+      "status": "PASS",
+      "evidence": [
+        "evidence/reload.png"
+      ]
+    },
+    {
+      "id": "T06-C78",
+      "requirement": "본인 계획",
+      "method": "본인 계획인지 작성자가 확인",
+      "actual": "본인 계획인지 작성자가 확인",
+      "status": "MANUAL",
+      "evidence": []
+    },
+    {
+      "id": "T06-C79",
+      "requirement": "본인 할 일 5개",
+      "method": "본인 계획의 실제 할 일 5개 확인",
+      "actual": "본인 계획의 실제 할 일 5개 확인",
+      "status": "MANUAL",
+      "evidence": []
+    },
+    {
+      "id": "T06-C80",
+      "requirement": "본인 실행 3건",
+      "method": "본인 실행 3건 확인",
+      "actual": "본인 실행 3건 확인",
+      "status": "MANUAL",
+      "evidence": []
+    },
+    {
+      "id": "T06-C81",
+      "requirement": "본인 회고",
+      "method": "본인 기록의 회고 수치 대조",
+      "actual": "본인 기록의 회고 수치 대조",
+      "status": "MANUAL",
+      "evidence": []
+    },
+    {
+      "id": "T06-C36",
+      "requirement": "전체 JSON",
+      "method": "실제 다운로드 JSON 전체 테이블과 단위 대조",
+      "actual": "[\"version\",\"unit\",\"timezone\",\"plans\",\"history\",\"tasks\",\"runs\",\"completions\",\"reviews\"]",
+      "status": "PASS",
+      "evidence": [
+        "evidence/export.json"
+      ]
+    },
+    {
+      "id": "T06-C82",
+      "requirement": "계정 안내",
+      "method": "첫 화면 문구 대조",
+      "actual": "\"ⓘ　내 계정의 기록만 표시됩니다. 공용 기기에서는 사용 후 로그아웃하세요.\"",
+      "status": "PASS",
+      "evidence": [
+        "evidence/welcome.png"
+      ]
+    },
+    {
+      "id": "T06-C58",
+      "requirement": "비밀값",
+      "method": "전체 이력과 배포 환경은 별도 점검 필요",
+      "actual": "일부 키 형식 검사 {\"files\":10,\"responses\":29,\"console\":0,\"matches\":0} · 배포 및 이력 미확인",
+      "status": "MANUAL",
+      "evidence": []
+    },
+    {
+      "id": "T06-C57",
+      "requirement": "문자열 안전 표시",
+      "method": "저장 및 새로고침 후 원문과 DOM, 실행 플래그 확인",
+      "actual": "\"<img src=x onerror=\\\"window.injected=1\\\"><script>window.injected=1</script>\"",
+      "status": "PASS",
+      "evidence": [
+        "evidence/reload.png"
+      ]
+    },
+    {
+      "id": "T06-C59",
+      "requirement": "확인 안내",
+      "method": "README 네 항목 및 3단계 확인",
+      "actual": "[\"어디로 가나요\",\"무엇을 하나요\",\"무엇이 보이면 통과인가요\",\"안 될 때는 무엇이 보이나요\"]",
+      "status": "PASS",
+      "evidence": []
+    },
+    {
+      "id": "T06-C60",
+      "requirement": "AI 사용 설명",
+      "method": "제출자의 직접 판단과 거절 사유 작성 필요",
+      "actual": "제출자의 직접 판단과 거절 사유 작성 필요",
+      "status": "MANUAL",
+      "evidence": []
+    },
+    {
+      "id": "T06-C01",
+      "requirement": "공개 URL",
+      "method": "공개 주소가 없어 시크릿 창 검증 보류",
+      "actual": "공개 주소가 없어 시크릿 창 검증 보류",
+      "status": "MANUAL",
+      "evidence": []
+    }
+  ]
+}
